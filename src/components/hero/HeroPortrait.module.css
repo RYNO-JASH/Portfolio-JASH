@@ -1,0 +1,125 @@
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 18rem;
+  max-height: 40dvh;
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  align-self: flex-end;
+}
+
+.backlight {
+  position: absolute;
+  inset: 4% 2% 0%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(232, 228, 224, 0.055) 0%,
+    rgba(196, 176, 176, 0.02) 45%,
+    transparent 70%
+  );
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+:global(html[data-mode="dark"]) .backlight {
+  opacity: 1;
+}
+
+.portraitWrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  user-select: none;
+}
+
+.missingPortrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--fg-rgb), 0.03) 0%,
+    rgba(var(--fg-rgb), 0.06) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.missingLabel {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  color: var(--muted);
+}
+
+.missingPath {
+  font-size: var(--text-xs);
+  color: var(--foreground);
+  word-break: break-word;
+}
+
+.abilityPill {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.5rem;
+  z-index: 2;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(26, 24, 24, 0.72);
+  color: #f4f1ee;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.abilityPill:hover {
+  background-color: rgba(26, 24, 24, 0.9);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    max-width: 33.5rem;
+    max-height: none;
+    margin-inline: 0;
+    margin-left: auto;
+    transform: translateY(1.25rem);
+  }
+
+  .abilityPill {
+    left: 2rem;
+    bottom: 4.5rem;
+  }
+}

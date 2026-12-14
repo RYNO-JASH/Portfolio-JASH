@@ -1,0 +1,174 @@
+:root {
+  /* Core Light Mode Palette */
+  --background: #e8e4e0;
+  --foreground: #1a1818;
+  --ink: #1a1818;
+  --fg-rgb: 26, 24, 24;
+  --muted: #675c5c;
+  --subtle: #b5a8a8;
+  --surface: #ded8d4;
+  --surface-2: #d3cbc8;
+  --panel: #f0ece9;
+  --line: #d5cdca;
+  --field: rgba(196, 176, 176, 0.12);
+  --accent: #6b5c5c;
+  --accent-soft: #c4b0b0;
+
+  /* Hero Atmosphere */
+  --hero-from: #eeeae6;
+  --hero-mid: #e8e4e0;
+  --hero-to: #d8cdca;
+
+  /* Interactive Chips & Primary Buttons */
+  --chip-bg: rgba(242, 238, 235, 0.55);
+  --chip-bg-h: rgba(242, 238, 235, 0.88);
+  --chip-line: rgba(196, 176, 176, 0.45);
+  --btn-bg: #1a1818;
+  --btn-fg: #e8e4e0;
+
+  /* Architectural Wall, Floor & Doors */
+  --wall: #dad4cf;
+  --wall-hi: #e4dfdb;
+  --floor: #c2ae98;
+  --floor-2: #a8937e;
+  --casing: #f2efec;
+  --base: #eae6e2;
+  --room: #fbfaf8;
+  --dinfo-accent: #6b4f4f;
+
+  --door-ai: #22304a;
+  --door-ai-dk: #1c2840;
+  --door-fullstack: #4a3540;
+  --door-fullstack-dk: #3f2d37;
+  --door-automation: #7a8670;
+  --door-automation-dk: #66705d;
+  --door-hardware: #a4552c;
+  --door-hardware-dk: #8c4826;
+  --door-lab: #171616;
+  --door-lab-dk: #0f0e0e;
+
+  --brass-from: #d6b26e;
+  --brass-to: #9e7b3b;
+
+  /* Footer & Semantic States */
+  --sf-bg: #1a1818;
+  --sf-fg: #e8e4e0;
+  --sf-acc: #c4b0b0;
+  --status-active: #7fb069;
+  --error: #b3412f;
+
+  /* Typography */
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lead: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 2.4vw, 2.25rem);
+  --text-2xl: clamp(2rem, 3.6vw, 3.4rem);
+  --text-display: clamp(2.35rem, 5vw, 4.75rem);
+
+  --leading-tight: 0.98;
+  --leading-snug: 1.15;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tight: -0.035em;
+  --tracking-snug: -0.02em;
+  --tracking-wide: 0.08em;
+  --tracking-mono: 0.1em;
+
+  /* Spacing & Layout */
+  --shell-max: 88rem;
+  --shell-px: 1.25rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 5.5rem;
+
+  /* Radii, Borders & Shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-sheet: 2rem;
+  --radius-pill: 9999px;
+
+  --border-hairline: 1px solid var(--line);
+  --shadow-hairline: 0 1px 0 rgba(var(--fg-rgb), 0.08);
+  --shadow-card: 0 12px 32px -12px rgba(var(--fg-rgb), 0.12);
+  --shadow-elevated: 0 24px 60px -20px rgba(var(--fg-rgb), 0.22);
+
+  /* Motion Durations & Easing */
+  --dur-fast: 220ms;
+  --dur-med: 380ms;
+  --dur-slow: 550ms;
+  --dur-reveal: 1500ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-transition: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-flip: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-mode="dark"] {
+  --background: #1a1818;
+  --foreground: #e8e4e0;
+  --ink: #e8e4e0;
+  --fg-rgb: 232, 228, 224;
+  --muted: #9b8f8f;
+  --subtle: #6e6363;
+  --surface: #252121;
+  --surface-2: #302a2a;
+  --panel: #221f1f;
+  --line: rgba(196, 176, 176, 0.16);
+  --field: rgba(196, 176, 176, 0.08);
+  --accent: #c4b0b0;
+  --accent-soft: #6b5c5c;
+
+  --hero-from: #2a2525;
+  --hero-mid: #1f1c1c;
+  --hero-to: #141212;
+
+  --chip-bg: rgba(38, 34, 34, 0.65);
+  --chip-bg-h: rgba(48, 42, 42, 0.92);
+  --chip-line: rgba(196, 176, 176, 0.24);
+  --btn-bg: #e8e4e0;
+  --btn-fg: #1a1818;
+
+  --wall: #1f1c1c;
+  --wall-hi: #262222;
+  --floor: #2b221c;
+  --floor-2: #1a1410;
+  --casing: #3a3434;
+  --base: #2f2a2a;
+  --room: #050505;
+  --dinfo-accent: #d9c6c6;
+
+  --sf-bg: #0f0e0e;
+  --error: #f08a78;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --shell-px: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --shell-px: 3.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --shell-px: 5.5rem;
+  }
+}

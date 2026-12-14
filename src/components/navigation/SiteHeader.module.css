@@ -1,0 +1,150 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-block: 1.5rem;
+  background-color: transparent;
+  transition:
+    padding-block var(--dur-med) var(--ease-out),
+    background-color var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out),
+    opacity var(--dur-med) var(--ease-out);
+}
+
+.stuck {
+  padding-block: 0.85rem;
+  background-color: var(--background);
+  box-shadow: var(--shadow-hairline);
+}
+
+.away {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: var(--border-hairline);
+  background-color: var(--chip-bg);
+  color: var(--foreground);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+}
+
+.menuButton:hover {
+  background-color: var(--chip-bg-h);
+}
+
+.menuIcon {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.menuText {
+  display: none;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.25rem;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--foreground);
+  white-space: nowrap;
+  position: relative;
+  transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover {
+  opacity: 0.68;
+}
+
+.navLinkActive {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.navLinkActive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.125rem;
+  height: 1px;
+  background-color: var(--foreground);
+}
+
+.desktopThemeControl {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .menuButton {
+    padding-inline: 1rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .menuText {
+    display: inline;
+  }
+}
+
+@media (min-width: 1200px) {
+  .menuButton {
+    display: none;
+  }
+
+  .desktopNav {
+    display: block;
+  }
+
+  .desktopThemeControl {
+    display: block;
+  }
+}

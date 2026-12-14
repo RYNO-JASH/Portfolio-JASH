@@ -1,0 +1,327 @@
+.doorWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--door-width, 13.75rem);
+  flex-shrink: 0;
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+
+.doorWrapper[data-dimmed="true"] {
+  opacity: 0.14;
+}
+
+.doorWrapper[data-active="true"] {
+  opacity: 1;
+  z-index: 3;
+}
+
+/* 1. Outer architectural surround / casing */
+.casing {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 220 / 430;
+  padding: 0.72rem 0.72rem 0;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(155deg, var(--casing) 0%, var(--surface) 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(var(--fg-rgb), 0.08),
+    0 14px 28px -18px rgba(var(--fg-rgb), 0.35),
+    0 0 0 1px rgba(var(--fg-rgb), 0.08);
+  transition:
+    box-shadow var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+
+.doorWrapper[data-active="true"] .casing {
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.55),
+    0 24px 48px -20px rgba(var(--fg-rgb), 0.45),
+    0 0 0 1px rgba(var(--fg-rgb), 0.14);
+}
+
+/* Architectural plinth base blocks on left & right jambs */
+.plinthLeft,
+.plinthRight {
+  position: absolute;
+  bottom: 0;
+  width: 0.85rem;
+  height: 1.45rem;
+  background: linear-gradient(180deg, var(--casing) 0%, var(--surface-2) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.plinthLeft {
+  left: -0.1rem;
+  border-radius: 2px 2px 0 0;
+}
+
+.plinthRight {
+  right: -0.1rem;
+  border-radius: 2px 2px 0 0;
+}
+
+/* 2. Recessed opening + 3. Inner door frame */
+.recess {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, rgba(12, 10, 10, 0.72) 0%, rgba(12, 10, 10, 0.42) 100%);
+  padding: 0.22rem 0.22rem 0;
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.48);
+  perspective: 1100px;
+}
+
+/* 4. Outer 3D rotating door leaf (Phase 07 animates this element around left hinge) */
+.leafLink {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 0 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-med) var(--ease-out);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Inner clipped decorative front face (preserves preserve-3d on outer .leafLink) */
+.leafFrontFace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--door-color);
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.14),
+    inset -2px 0 6px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.doorWrapper[data-active="true"] .recess {
+  background: linear-gradient(90deg, rgba(12, 10, 10, 0.72) 0%, rgba(255, 240, 212, 0.78) 92%, #fff8eb 100%);
+}
+
+.doorWrapper[data-active="true"] .leafLink {
+  transform: rotateY(-11deg);
+}
+
+.leafLink:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 6px;
+}
+
+/* 5. Vertical fluted / ribbed surface + 6. Directional lighting & inner bevel */
+.flutes {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.24) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 2px,
+      rgba(0, 0, 0, 0.16) 2px,
+      rgba(0, 0, 0, 0.16) 4px,
+      transparent 4px,
+      transparent 10px
+    );
+  pointer-events: none;
+}
+
+.innerArchBevel {
+  position: absolute;
+  inset: 0.45rem 0.45rem 0;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
+
+/* 7. Brushed brass nameplate plaque */
+.plaque {
+  position: relative;
+  z-index: 2;
+  margin-top: 34%;
+  width: 68%;
+  min-height: 2.35rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: 2px;
+  background: linear-gradient(160deg, #e0c182 0%, var(--brass-from) 38%, var(--brass-to) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.55),
+    inset 0 -1px 0 rgba(48, 32, 8, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.plaque::before,
+.plaque::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: rgba(58, 40, 14, 0.65);
+  transform: translateY(-50%);
+}
+
+.plaque::before {
+  left: 5px;
+}
+
+.plaque::after {
+  right: 5px;
+}
+
+.plaqueText {
+  font-size: clamp(0.56rem, 0.78vw, 0.68rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #24190a;
+}
+
+/* Subtle "Click to enter" badge revealed on hover/focus */
+.enterPill {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.1rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(20, 18, 18, 0.88);
+  color: #f4f0ec;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.doorWrapper[data-active="true"] .enterPill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 8. Metallic lever handle & keyhole escutcheon (child of .leafLink) */
+.hardware {
+  position: absolute;
+  right: 14%;
+  top: 59%;
+  z-index: 3;
+  transform: translateZ(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.leverAssembly {
+  position: relative;
+  width: 2.35rem;
+  height: 1rem;
+}
+
+.rosette {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 30%, #f0d79c 0%, var(--brass-from) 50%, #7d5c24 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.leverNeck {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.35rem;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #e7ca88 0%, #8e6c2e 100%);
+}
+
+.leverGrip {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1.95rem;
+  height: 0.42rem;
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #f3dc9f 0%, var(--brass-from) 48%, #775620 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.65),
+    0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.escutcheon {
+  position: relative;
+  align-self: flex-end;
+  margin-right: 0.16rem;
+  width: 0.62rem;
+  height: 1.05rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(145deg, #eccf8e 0%, var(--brass-to) 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyhole {
+  width: 0.18rem;
+  height: 0.48rem;
+  border-radius: 2px;
+  background-color: #1c1408;
+}
+
+/* Floor threshold contact shadow */
+.thresholdShadow {
+  width: 104%;
+  height: 6px;
+  margin-top: -2px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorWrapper,
+  .casing,
+  .leafLink,
+  .enterPill {
+    transition: none;
+  }
+
+  .doorWrapper[data-active="true"] .leafLink {
+    transform: none;
+  }
+}

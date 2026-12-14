@@ -1,0 +1,401 @@
+.journeySection {
+  --ambient-c1: 238, 178, 138;
+  --ambient-c2: 222, 176, 186;
+  --journey-progress: 0;
+  position: relative;
+  background-color: #f4f1ee;
+  color: var(--fg);
+  border-top: var(--border-hairline);
+  border-bottom: var(--border-hairline);
+  scroll-margin-top: 5rem;
+  overflow-x: clip;
+}
+
+:global(html[data-mode="dark"]) .journeySection {
+  background-color: var(--bg);
+}
+
+.ambientBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 6% 8%,
+      rgba(var(--ambient-c1), 0.34),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 92% 88%,
+      rgba(var(--ambient-c2), 0.28),
+      transparent 46%
+    );
+  transition: background 600ms ease;
+}
+
+:global(html[data-mode="dark"]) .ambientBackdrop {
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(var(--ambient-c1), 0.17),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      rgba(var(--ambient-c2), 0.17),
+      transparent 50%
+    );
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+@media (min-width: 1024px) {
+  .container {
+    grid-template-columns: minmax(0, 0.92fr) 24px minmax(0, 1.08fr);
+    gap: clamp(1.75rem, 3vw, 3rem);
+    align-items: start;
+  }
+}
+
+.instrumentColumn {
+  position: relative;
+  align-self: stretch;
+}
+
+.stickyInstrument {
+  position: relative;
+  display: grid;
+  gap: 0.95rem;
+  padding: 1rem 0;
+  background-color: transparent;
+}
+
+@media (min-width: 1024px) and (min-height: 641px) {
+  .stickyInstrument {
+    position: sticky;
+    top: 5.75rem;
+  }
+}
+
+@media (max-width: 1023px) and (min-height: 641px) {
+  .stickyInstrument {
+    position: sticky;
+    top: 4.4rem;
+    z-index: 4;
+    padding: 0.85rem 1rem;
+    margin-inline: -1rem;
+    background-color: var(--bg);
+    border-bottom: var(--border-hairline);
+    gap: 0.65rem;
+  }
+}
+
+.clockLayer {
+  position: absolute;
+  inset: -1.5rem auto auto -2.5rem;
+  width: min(320px, 75vw);
+  height: min(320px, 75vw);
+  pointer-events: none;
+  color: var(--fg);
+  opacity: 0.72;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .clockLayer {
+    display: block;
+  }
+}
+
+.clockDialSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.clockDialRing {
+  transform-origin: 180px 180px;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.heading {
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.supportingCopy {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 42ch;
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .supportingCopy {
+    font-size: 0.86rem;
+    display: none;
+  }
+}
+
+.odometerRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.activeKicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 320px;
+}
+
+.rewindBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: var(--border-hairline);
+  background-color: var(--panel);
+  color: var(--fg);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.rewindBtn:hover {
+  background-color: var(--surface);
+}
+
+.rewindBtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.rewindDisc {
+  transform-origin: 16px 16px;
+}
+
+.counterLabel {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.counterMuted {
+  color: var(--muted);
+}
+
+.inlineProgressTrack {
+  flex: 1;
+  min-width: 60px;
+  height: 2px;
+  background-color: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.inlineProgressFill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--fg);
+  transform-origin: left center;
+  transform: scaleX(var(--journey-progress, 0));
+}
+
+.spineColumn {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .spineColumn {
+    display: flex;
+    justify-content: center;
+    align-self: stretch;
+    padding-block: 1.5rem;
+  }
+}
+
+.spineTrack {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  background-color: var(--border);
+  border-radius: 999px;
+}
+
+.spineFill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--fg);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.spineMarkers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+
+.spineMarker {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 1.5px solid var(--muted);
+  transition: transform 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.spineMarker[data-marker-active="true"] {
+  transform: scale(1.35);
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+
+.chaptersColumn {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 6.75rem);
+  padding-left: 1.35rem;
+  border-left: 2px solid var(--border);
+}
+
+@media (min-width: 1024px) {
+  .chaptersColumn {
+    padding-left: 0;
+    border-left: 0;
+    padding-block: 1rem 3rem;
+  }
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.5rem 0 1.25rem;
+  border-radius: 0;
+  background-color: transparent;
+  border: 0;
+  opacity: 0.8;
+  transition: opacity 280ms ease;
+}
+
+.chapter[data-chapter-active="true"] {
+  opacity: 1;
+}
+
+.chapterDot {
+  position: absolute;
+  left: calc(-1.35rem - 6px);
+  top: 1.65rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 2px solid var(--muted);
+}
+
+.chapter[data-chapter-active="true"] .chapterDot {
+  background-color: var(--fg);
+  border-color: var(--fg);
+}
+
+@media (min-width: 1024px) {
+  .chapterDot {
+    display: none;
+  }
+}
+
+.chapterKicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chapterTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.chapterContext {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.chapterPoints {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientBackdrop,
+  .rewindBtn,
+  .spineMarker,
+  .chapter {
+    transition: none;
+  }
+
+  .stickyInstrument {
+    position: static !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    border-bottom: 0 !important;
+  }
+}
+
+:global(html[data-reduced-motion="true"]) .ambientBackdrop,
+:global(html[data-reduced-motion="true"]) .rewindBtn,
+:global(html[data-reduced-motion="true"]) .spineMarker,
+:global(html[data-reduced-motion="true"]) .chapter {
+  transition: none;
+}
+
+:global(html[data-reduced-motion="true"]) .stickyInstrument {
+  position: static !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  border-bottom: 0 !important;
+}

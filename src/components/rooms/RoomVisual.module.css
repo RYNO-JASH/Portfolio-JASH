@@ -1,0 +1,33 @@
+.visualFrame {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 15, 15, 0.24);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.visualSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 233, 0.82);
+}
+
+@media (max-width: 639px) {
+  .visualFrame {
+    padding: 0.75rem;
+  }
+
+  .visualSvg {
+    max-height: 220px;
+  }
+}

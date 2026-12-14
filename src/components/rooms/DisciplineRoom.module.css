@@ -1,0 +1,517 @@
+.room {
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+.main {
+  padding-top: clamp(4.75rem, 8vw, 6.25rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.backLink:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--text-muted);
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.studioLabel {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.heroBanner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  color: #f0ece9;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .heroBanner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  /* Room 01 (AI & ML): Wide analytical header with full-width pipeline schematic below */
+  .room[data-room-slug="ai-ml"] .heroBanner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  /* Room 03 (Automation): Reversed control-room focal flow (visual left, copy right) */
+  .room[data-room-slug="automation-systems"] .heroBanner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+  .room[data-room-slug="automation-systems"] .heroCopy {
+    order: 2;
+  }
+
+  /* Room 05 (Experimental Lab): Centered exploratory notebook opening */
+  .room[data-room-slug="experimental-lab"] .heroBanner {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    justify-items: center;
+  }
+  .room[data-room-slug="experimental-lab"] .heroCopy {
+    justify-items: center;
+  }
+}
+
+/* Distinct subtle discipline textures */
+.room[data-room-slug="ai-ml"] .heroBanner {
+  background-image: radial-gradient(
+    circle at 85% 18%,
+    rgba(218, 186, 138, 0.14),
+    transparent 52%
+  );
+}
+
+.room[data-room-slug="full-stack"] .heroBanner {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 55%
+  );
+}
+
+.room[data-room-slug="automation-systems"] .heroBanner {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(20, 23, 18, 0.38) 0%,
+      rgba(20, 23, 18, 0.46) 100%
+    ),
+    radial-gradient(
+      circle at 18% 82%,
+      rgba(240, 236, 233, 0.1),
+      transparent 50%
+    );
+}
+
+.room[data-room-slug="hardware-engineering"] .heroBanner {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 28px
+  );
+}
+
+.room[data-room-slug="experimental-lab"] .heroBanner {
+  border: 1px solid rgba(240, 236, 233, 0.16);
+  background-image: radial-gradient(
+    circle at 80% 80%,
+    rgba(218, 186, 138, 0.12),
+    transparent 48%
+  );
+}
+
+.heroCopy {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.bannerMeta {
+  font-size: 0.74rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 241, 0.9);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title:focus-visible {
+  outline: 2px solid #f0ece9;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.tagline {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.45;
+  color: rgba(240, 236, 233, 0.92);
+}
+
+.editorialIntro {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(247, 244, 241, 0.92);
+  max-width: 58ch;
+}
+
+.scrollHint {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(233, 214, 182, 0.9);
+}
+
+.roomBody {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 1024px) {
+  /* Room 01 (AI & ML): Asymmetric 2-column laboratory split */
+  .room[data-room-slug="ai-ml"] .roomBody {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: start;
+    gap: 2.25rem;
+  }
+
+  /* Room 03 (Automation): 3-column capability matrix */
+  .room[data-room-slug="automation-systems"] .capabilityList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .room[data-room-slug="automation-systems"] .capabilityItem {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  /* Room 04 (Hardware): Blueprint dashed dividers */
+  .room[data-room-slug="hardware-engineering"] .capabilityItem,
+  .room[data-room-slug="hardware-engineering"] .noteCard {
+    border-style: dashed;
+  }
+
+  /* Room 05 (Experimental Lab): Offset notebook framing */
+  .room[data-room-slug="experimental-lab"] .noteCard {
+    border-left: 3px solid var(--accent-brass, #b48a52);
+  }
+}
+
+.section {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sectionHeader {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sectionKicker {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.sectionIntro {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 66ch;
+}
+
+.capabilityList {
+  display: grid;
+  gap: 1rem;
+}
+
+.capabilityItem {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .capabilityItem {
+    grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+.capabilityMeta {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.capabilityCode {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.contextPill {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+}
+
+.capabilityBody {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.capabilityTitle {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+
+.capabilityCopy {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.capabilityApproach {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.techTag {
+  padding: 0.26rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.notesGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.noteCard {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: clamp(1.1rem, 2.5vw, 1.45rem);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.noteHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.noteTitle {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.3;
+}
+
+.stageBadge {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.noteSummary {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--text-primary);
+}
+
+.noteList {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.plannedBlock {
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.plannedLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.noteDisclaimer {
+  margin: 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.exitNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.exitBackLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.exitBackLink:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--text-muted);
+}
+
+.exitBackLink:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.nextRoomLink {
+  display: grid;
+  gap: 0.2rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.nextRoomLink:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--text-muted);
+}
+
+.nextRoomLink:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.nextRoomLabel {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nextRoomTitle {
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink,
+  .exitBackLink,
+  .nextRoomLink {
+    transition: none;
+  }
+}
+
+:global(html[data-reduced-motion="true"]) .backLink,
+:global(html[data-reduced-motion="true"]) .exitBackLink,
+:global(html[data-reduced-motion="true"]) .nextRoomLink {
+  transition: none;
+}

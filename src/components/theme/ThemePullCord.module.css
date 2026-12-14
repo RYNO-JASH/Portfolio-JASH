@@ -1,0 +1,59 @@
+.cordRoot {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cordRoot {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: clamp(0.35rem, 1.4vw, 1.5rem);
+    width: 160px;
+    height: min(440px, 68vh);
+    z-index: 60;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.handleButton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
+
+.handleButton[data-pull-state="dragging"],
+.handleButton[data-pull-state="armed"] {
+  cursor: grabbing;
+}
+
+.handleButton:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  background-color: rgba(var(--fg-rgb), 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handleButton {
+    will-change: auto;
+  }
+}

@@ -1,0 +1,164 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { build } from "esbuild";
+
+const base = process.env.BASE_URL ?? "http://localhost:3000";
+const output = process.env.CONTACT_OUTPUT ?? "references/phase-11";
+await fs.mkdir(output, { recursive: true });
+const browser = await chromium.launch();
+const results = [];
+const errors = [];
+const sizes = [[1920,1080],[1440,900],[1280,800],[1024,600],[768,1024],[390,844],[320,640],[844,390]];
+const check = (id, value) => { assert.ok(value, id); results.push(id); };
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, permissions: ["clipboard-read", "clipboard-write"] });
+  const page = await context.newPage();
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+  await page.goto(base + "/home", { waitUntil: "networkidle" });
+  const shot = name => page.screenshot({ path: path.join(output, name + ".png") });
+  const dialog = page.getByRole("dialog");
+  const footer = page.getByRole("contentinfo");
+  const hero = page.getByRole("button", { name: "Get in touch", exact: true });
+  const open = footer.getByRole("button", { name: "Start an enquiry" });
+  const next = () => dialog.getByRole("button", { name: "Next" }).click();
+  const back = () => dialog.getByRole("button", { name: "Back" }).click();
+  const choose = label => dialog.getByRole("radio", { name: label, exact: true }).check();
+  const invalid = name => dialog.locator('[name="' + name + '"][aria-invalid="true"]').first().isVisible();
+  await hero.click();
+  check("CONTACT-IMMEDIATE-OPEN", await dialog.getByRole("heading", { name: "Let’s connect." }).isVisible());
+  await shot("contact-purpose-desktop");
+  await next();
+  check("CONTACT-NEXT-VALIDATION", await invalid("purpose"));
+  await shot("contact-validation");
+  await choose("Technical collaboration");
+  check("CONTACT-PURPOSE-SELECTION", await dialog.getByRole("radio", { name: "Technical collaboration" }).isChecked());
+  await next();
+  await shot("contact-context-desktop");
+  await choose("Full stack development");
+  await back();
+  await choose("General enquiry");
+  await next();
+  check("CONTACT-CONDITIONAL-STEPS", await dialog.getByText("Step 2 of 4").isVisible());
+  await back();
+  await choose("Technical collaboration");
+  await next();
+  check("CONTACT-DEPENDENT-ANSWER-RESET", !(await dialog.getByRole("radio", { name: "Full stack development" }).isChecked()));
+  await choose("Full stack development");
+  await next();
+  await shot("contact-message-desktop");
+  await next();
+  check("CONTACT-MESSAGE-VALIDATION", await invalid("message"));
+  await dialog.getByLabel("Message").fill("Can we discuss a web application? <example>");
+  await next();
+  await shot("contact-details-desktop");
+  await dialog.getByLabel("Name", { exact: true }).fill("Test Visitor");
+  await dialog.getByLabel("Email", { exact: true }).fill("invalid");
+  await dialog.getByLabel("Website or profile URL (optional)").fill("javascript:alert(1)");
+  await next();
+  check("CONTACT-EMAIL-VALIDATION", await invalid("email"));
+  check("CONTACT-OPTIONAL-URL-VALIDATION", await invalid("website"));
+  await back();
+  check("CONTACT-BACK-PRESERVES-DATA", (await dialog.getByLabel("Message").inputValue()).includes("<example>"));
+  await next();
+  await dialog.getByLabel("Email", { exact: true }).fill("visitor@example.test");
+  await dialog.getByLabel("Website or profile URL (optional)").fill("https://example.test");
+  await next();
+  check("CONTACT-REVIEW-ACCURACY", (await dialog.locator("dl").innerText()).includes("visitor@example.test") &&
+    (await dialog.locator("dl").innerText()).includes("<example>"));
+  check("CONTACT-UNCONFIGURED-DESTINATION", await dialog.locator('a[href^="mailto:"]').count() === 0);
+  await shot("contact-review-desktop");
+  await dialog.getByRole("button", { name: "Copy enquiry" }).click();
+  await dialog.getByText("Enquiry copied.").waitFor();
+  check("CONTACT-COPY-ENQUIRY", (await page.evaluate(() => navigator.clipboard.readText())).includes("visitor@example.test"));
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("Clipboard denied")); });
+  await dialog.getByRole("button", { name: "Copy enquiry" }).click();
+  await dialog.getByText(/Copy the selected text/).waitFor();
+  check("CONTACT-CLIPBOARD-FAILURE-FALLBACK", await dialog.locator("textarea").evaluate(el => el.selectionEnd > el.selectionStart));
+  check("CONTACT-NO-FAKE-SUCCESS", !/message sent/i.test(await dialog.innerText()));
+  check("CONTACT-SCROLL-ISOLATION", await page.locator("#app-shell").evaluate(el => el.inert && document.documentElement.classList.contains("lenis-stopped")));
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  check("CONTACT-ESCAPE-CLOSE", !(await dialog.count()));
+  await page.waitForFunction(() => document.activeElement?.textContent?.includes("Get in touch"));
+  check("CONTACT-FOCUS-RESTORATION", await hero.evaluate(el => el === document.activeElement));
+  await page.getByRole("navigation", { name: "Primary", exact: true })
+    .getByRole("button", { name: "Contact", exact: true }).click();
+  const closeContact = dialog.getByRole("button", { name: "Close contact dialog" });
+  await closeContact.waitFor();
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Close contact dialog");
+  await page.keyboard.press("Shift+Tab");
+  const wrapped = await dialog.getByRole("button", { name: "Next" }).evaluate(el => el === document.activeElement);
+  await page.keyboard.press("Tab");
+  check("CONTACT-FOCUS-TRAP", wrapped && await closeContact.evaluate(el => el === document.activeElement));
+  await page.evaluate(() => history.pushState({}, "", "/home#home"));
+  await page.goBack();
+  await dialog.waitFor({ state: "hidden" });
+  check("CONTACT-HISTORY-CLEANUP", await page.locator("#app-shell").evaluate(el => !el.inert));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.getByRole("button", { name: "Open navigation menu" });
+  await menu.click();
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("button", { name: "Contact" }).click();
+  await closeContact.waitFor();
+  const locked = await page.locator("#app-shell").evaluate(el => el.inert);
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Open navigation menu");
+  check("CONTACT-MENU-HANDOFF", locked && await menu.evaluate(el => el === document.activeElement));
+
+  const { outputFiles } = await build({ entryPoints: ["src/data/contactSteps.ts"], bundle: true, format: "iife", globalName: "delivery", write: false });
+  await page.addScriptTag({ content: outputFiles[0].text });
+  const encoded = await page.evaluate(() => window.delivery.emailDraft("recipient@example.test", "General\r\nBcc: example", "Line 1\nLine 2 & ?"));
+  const draftUrl = new URL(encoded);
+  check("CONTACT-MAILTO-ENCODING", decodeURIComponent(draftUrl.pathname) === "recipient@example.test" &&
+    draftUrl.searchParams.get("subject") === "Portfolio enquiry — General  Bcc: example" &&
+    draftUrl.searchParams.get("body") === "Line 1\nLine 2 & ?" && !draftUrl.searchParams.has("bcc"));
+
+  check("FOOTER-RENDER", await footer.getByRole("heading").isVisible());
+  check("FOOTER-NAVIGATION", (await footer.getByRole("navigation", { name: "Footer" }).getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href")).join(","))) === "/home,/home#works,/home#about");
+  check("FOOTER-NO-UNVERIFIED-LINKS", await footer.getByRole("link").evaluateAll(links => links.length === 10 && links.every(link => (link.getAttribute("href") || "").startsWith("/"))));
+  await footer.getByRole("button", { name: "Ability card" }).click();
+  check("FOOTER-ABILITY-CARD-ACTION", await page.getByRole("dialog", { name: "Jash ability card" }).isVisible());
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  let fits = 0;
+  for (const theme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await footer.scrollIntoViewIfNeeded();
+      assert.equal(await page.locator("html").getAttribute("data-mode"), theme);
+      assert.ok(await footer.evaluate(el => el.scrollWidth <= innerWidth));
+      if (width === 1440) await shot("footer-desktop-" + theme);
+      if (width === 390 && theme === "light") await shot("footer-mobile");
+      await open.click();
+      const close = dialog.getByRole("button", { name: "Close contact dialog" });
+      assert.ok(await close.isVisible());
+      assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().bottom <= innerHeight));
+      if (theme === "light" && width === 1440) await shot("footer-contact-transition");
+      if (theme === "light" && width === 390) await shot("contact-mobile");
+      if (theme === "light" && width === 320) await shot("contact-mobile-320px");
+      if (theme === "light" && width === 844) await shot("contact-landscape");
+      if (theme === "dark" && width === 1024) await shot("contact-reduced-motion");
+      await choose("General enquiry");
+      await next();
+      assert.ok(await dialog.getByLabel("Message").isVisible());
+      assert.equal(await dialog.locator("textarea").evaluate(el => el.parentElement.parentElement.getAnimations().length), 0);
+      await close.click();
+      await dialog.waitFor({ state: "hidden" });
+      fits++;
+    }
+  }
+  check("CONTACT-RESPONSIVE-REFLOW", fits === 16);
+  check("CONTACT-SHORT-LANDSCAPE", fits === 16);
+  check("CONTACT-REDUCED-MOTION", fits === 16);
+  check("FOOTER-RESPONSIVE-OVERFLOW", fits === 16);
+  check("FOOTER-THEME-COMPATIBILITY", fits === 16);
+  check("FOOTER-CONTACT-ACTION", fits === 16);
+  assert.deepEqual(errors, []);
+} finally {
+  console.log(JSON.stringify({ results, errors }, null, 2));
+  await browser.close();
+}

@@ -1,0 +1,47 @@
+.bar {
+  position: relative;
+  z-index: 3;
+  border-top: var(--border-hairline);
+  background-color: rgba(var(--fg-rgb), 0.02);
+}
+
+.inner {
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.item,
+.scrollBtn {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.secondary {
+  display: none;
+}
+
+.scrollBtn {
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0;
+  min-height: 2.25rem;
+  color: var(--foreground);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.scrollBtn:hover {
+  transform: translateY(1px);
+}
+
+@media (min-width: 640px) {
+  .secondary {
+    display: inline;
+  }
+}

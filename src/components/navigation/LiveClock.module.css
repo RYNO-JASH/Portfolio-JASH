@@ -1,0 +1,40 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--chip-line);
+  background-color: var(--chip-bg);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.label {
+  color: var(--muted);
+}
+
+.time {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.dateSegment {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+}
+
+.inline {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .dateSegment {
+    display: inline-flex;
+  }
+}
